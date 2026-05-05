@@ -309,6 +309,10 @@ class SignalControlModel {
 		return true;
 	}
 
+	deleteIntersection(intersectionId: string): boolean {
+		return this.intersections.delete(intersectionId);
+	}
+
 	getAdaptiveConfig(): AdaptiveControlConfig {
 		return { ...this.adaptiveConfig };
 	}

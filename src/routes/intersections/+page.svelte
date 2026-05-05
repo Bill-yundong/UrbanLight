@@ -157,7 +157,8 @@
 	function deleteIntersection(intersectionId: string) {
 		if (!confirm('确定要删除这个路口吗？')) return;
 
-		intersections = intersections.filter((i) => i.id !== intersectionId);
+		signalControlModel.deleteIntersection(intersectionId);
+		intersections = signalControlModel.getAllIntersections();
 		if (selectedIntersection?.id === intersectionId) {
 			selectedIntersection = null;
 		}
